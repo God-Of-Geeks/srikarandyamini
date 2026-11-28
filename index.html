@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f7fa">
+<title>Srikar & Yamini | RSVP</title>
+<style>
+:root{color-scheme:light;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f7fa;color:#1a2637}*{box-sizing:border-box}body{margin:0}main{min-height:100vh;padding:42px 20px 18px}.wrap{max-width:570px;margin:auto}header{text-align:center;margin:0 auto 30px}.eyebrow{font-size:10px;font-weight:750;letter-spacing:.15em;color:#657286;text-transform:uppercase}.blessing{font-size:24px;color:#977443;margin:14px 0 6px}h1{font:normal clamp(38px,8vw,60px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0}h1 i{color:#987644;font-size:.78em}.sub{color:#657286;font-size:15px;margin:9px 0}.panel{background:white;border:1px solid #dfe4ea;border-radius:18px;padding:30px;box-shadow:0 8px 25px #182e4a08}h2{font-size:23px;letter-spacing:-.45px;margin:0 0 6px}p.muted{color:#637084;line-height:1.5;font-size:14px;margin:0 0 25px}label,legend{display:block;font-size:13px;font-weight:650;color:#283548}fieldset{margin:0 0 19px;padding:0;border:0}legend{margin-bottom:8px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{display:flex;align-items:center;gap:7px;border:1px solid #d1d8e0;border-radius:9px;min-height:52px;padding:10px;font-size:12px;cursor:pointer}.choice:has(input:checked){border-color:#506c8a;background:#eff5fc;color:#254467}.choice input{accent-color:#34536e;flex:none;width:15px;height:15px;margin:0}.field{margin-bottom:16px}.field input,select,textarea{display:block;width:100%;border:1px solid #cbd3df;border-radius:8px;background:#fff;color:#192738;padding:12px 13px;font:inherit;font-weight:400;margin-top:7px}.field input::placeholder,textarea::placeholder{color:#8290a1}textarea{resize:vertical}.optional{font-weight:400;color:#748094}button{font:inherit;cursor:pointer}button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a8bcdb;outline-offset:2px}.submit{background:#243c56;color:white;padding:13px 18px;width:100%;border:0;border-radius:9px;font-weight:650;display:flex;justify-content:space-between;align-items:center}.submit:hover{background:#314d6c}.privacy{color:#637084;font-size:12px;margin:13px 0 0;text-align:center;line-height:1.5}.status{border-radius:8px;padding:12px;margin:14px 0 0;background:#fff4d8;color:#705010;font-size:13px;line-height:1.5}.status:empty{display:none}.trap{position:absolute;left:-9999px;top:0}.footer{color:#758293;text-align:center;font-size:12px;margin:25px auto 0;letter-spacing:.05em} [hidden]{display:none!important}@media(max-width:470px){main{padding:25px 14px}.panel{padding:21px}header{margin-bottom:23px}}@media(max-width:345px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main><div class="wrap">
+<header><div class="eyebrow">With love &amp; blessings</div><div class="blessing" lang="te">శ్రీ గణేశాయ నమః</div><h1>Srikar <i>&amp;</i> Yamini</h1><p class="sub">Engagement RSVP</p></header>
+<section class="panel"><h2>Will you join us?</h2><p class="muted">Please let us know whether you can attend our celebration.</p>
+<form id="rsvpForm" method="post">
+<fieldset><legend>Your response *</legend><div class="choices">
+<label class="choice"><input name="response" type="radio" value="Attending" required checked>✓ Joyfully accept</label>
+<label class="choice"><input name="response" type="radio" value="Declined" required>♡ Regretfully decline</label>
+</div></fieldset>
+<div class="field"><label for="fullName">Full name *</label><input id="fullName" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Your full name"></div>
+<div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>
+<div class="field" id="guestField"><label for="guests">Total guests (including yourself) *</label><select name="guests" id="guests" required><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div>
+<div class="field"><label for="message">Message for the couple <span class="optional">(optional)</span></label><textarea id="message" name="message" maxlength="500" rows="3" placeholder="Send your love and blessings…"></textarea></div>
+<div class="trap" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="requestId" id="requestId">
+<button class="submit" type="submit">Submit RSVP <span>↗</span></button>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<p class="privacy">Your name, email and response are shared privately with the hosts.</p>
+</form></section><p class="footer">Srikar &amp; Yamini · With love, always.</p></div></main>
+<script>
+/* SETUP: Replace the empty string below with the deployed Google Apps Script
+   web-app URL (https://script.google.com/macros/s/.../exec). The form posts
+   directly to the script; the script shows success only after writing to Sheets.
+   Do not put credentials, private spreadsheet data or access tokens here. */
+const RSVP_ENDPOINT = '';
+const form = document.getElementById('rsvpForm');
+const guestField = document.getElementById('guestField');
+const guests = document.getElementById('guests');
+const status = document.getElementById('status');
+const requestId = document.getElementById('requestId');
+let sending = false;
+function newId(){return crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');}
+function updateGuests(){
+ const attending = form.querySelector('input[name="response"]:checked')?.value === 'Attending';
+ guestField.hidden = !attending; guests.disabled = !attending; guests.required = attending;
+}
+function ready(){return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(RSVP_ENDPOINT);}
+requestId.value = newId();
+updateGuests();
+form.addEventListener('change',()=>{updateGuests();if(!sending)requestId.value=newId();status.textContent='';});
+if(ready())form.action=RSVP_ENDPOINT;
+form.addEventListener('submit',e=>{
+ if(!ready()){e.preventDefault();status.textContent='RSVP service is not connected yet. This is a preview; no response has been saved.';return;}
+ if(sending){e.preventDefault();return;}
+ sending=true;form.querySelector('button').disabled=true;status.textContent='Sending your RSVP…';
+});
+window.addEventListener('pageshow',()=>{sending=false;form.querySelector('button').disabled=false;});
+</script>
+</body>
+</html>
